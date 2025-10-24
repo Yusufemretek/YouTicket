@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  php-apache:
+    build: .
+    container_name: you-ticket
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html
+      - ./admin:/var/www/admin
+      - ./company:/var/www/company
+      - ./ticket.db:/var/www/ticket.db
+    command: bash -c "a2enmod rewrite && sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
